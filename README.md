@@ -1,34 +1,23 @@
 # ArenaSparking
 
-[Demonstração no GitHub Pages](https://jeanviana01.github.io/Arena-Sparking/)
+Plataforma de torneios com inscrição, fila de espera, chaves, resultados e painel de gestão. O site usa HTML, CSS e JavaScript. A API usa Node.js e SQLite.
 
-O frontend fica na raiz do repositório, com o index.html como entrada. O GitHub Pages publica os arquivos estáticos. A API Node.js fica em backend/server.mjs e usa SQLite para guardar a arena, os combates, a chave e a fila de espera.
+[Ver demonstração](https://jeanviana01.github.io/Arena-Sparking/)
 
-## Prévia local
+## Rodar com API
 
-Use Node.js 24 ou superior. Não há dependências de terceiros para instalar.
+Com Node.js 24 ou mais recente, execute no PowerShell a partir da raiz.
 
 ```powershell
 $env:ARENA_ADMIN_TOKEN = 'troque-por-uma-chave-longa-e-aleatoria'
 npm start
 ```
 
-- Site: http://127.0.0.1:4173/
-- Gestão: http://127.0.0.1:4173/admin.html
+- Site em http://127.0.0.1:4173/
+- Gestão em http://127.0.0.1:4173/admin.html
 
-O servidor grava o banco em data/arena.sqlite. Os dados antigos do navegador não são importados automaticamente. Abrir os HTMLs diretamente pelo Explorer usa a versão de demonstração e o armazenamento local, sem se conectar à API.
+O servidor usa `data/arena.sqlite` por padrão. A demonstração no GitHub Pages armazena os cadastros no navegador e não os importa para a API.
 
-## Hospedagem do backend
+## Hospedar
 
-Hospede o Dockerfile ou execute o projeto com Node 24 em um serviço com HTTPS e disco persistente. Use uma instância da API e mantenha o banco no volume persistente.
-
-- ARENA_ADMIN_TOKEN: chave longa e aleatória, guardada como segredo no serviço de hospedagem.
-- ARENA_DATABASE: caminho do arquivo SQLite no volume persistente. No Docker, monte o volume em /app/data com permissão de escrita para o usuário node.
-- ARENA_ORIGINS: origem do frontend no GitHub Pages, por exemplo https://seu-usuario.github.io. Para domínio próprio, use a origem correspondente. Origens adicionais podem ser separadas por vírgulas.
-- HOST: 0.0.0.0 no serviço hospedado. PORT: porta atribuída pelo serviço.
-
-Com o backend ativo, acesse /admin.html no domínio dele para administrar resultados. O painel usa a chave fornecida e nenhuma chave é incluída no frontend público.
-
-## GitHub Pages
-
-A demonstração é publicada a partir da raiz da branch `main`. Ela usa dados de exemplo e salva os cadastros no navegador. Para compartilhar resultados e usar a administração, execute a API Node.js conforme as instruções acima.
+Use o [Dockerfile](Dockerfile) ou Node.js 24 com HTTPS e uma instância da API. Configure `ARENA_ADMIN_TOKEN` como segredo, `ARENA_DATABASE` no volume persistente e `ARENA_ORIGINS` com as origens autorizadas do frontend, separadas por vírgula. No Docker, monte o volume em `/app/data` com permissão de escrita para o usuário `node`. Configure `HOST` e `PORT` conforme o provedor.

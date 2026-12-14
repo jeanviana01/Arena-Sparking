@@ -8,11 +8,13 @@ import { DatabaseSync } from 'node:sqlite';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const files = new Set([
   'index.html', 'campeonato-sparking-br.html', 'admin.html', 'arena-api.js',
+  'index.css', 'index.js', 'campeonato-sparking-br.css', 'campeonato-sparking-br.js',
+  'admin.css', 'admin.js',
   'arena-fundo.png', 'arena-impacto.png', 'arena-contra-ataque.png', 'arena-chute.png',
   'arena-prepara-chute.png', 'arena-recuo.png', 'arenasparking-letreiro.png',
   'sparking-zero-logo.png', 'campeonato-resultados.json'
 ]);
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.json': 'application/json' };
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.json': 'application/json' };
 const databasePath = process.env.ARENA_DATABASE || resolve(root, 'data/arena.sqlite');
 if (databasePath !== ':memory:') mkdirSync(dirname(databasePath), { recursive: true });
 const db = new DatabaseSync(databasePath);
